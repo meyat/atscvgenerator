@@ -1,284 +1,194 @@
-"use client";
+import Link from "next/link";
+import {
+  FileStack,
+  ArrowUpRight,
+  ArrowRight,
+  PlayCircle,
+  Check,
+  Zap,
+  ShieldCheck,
+  Sparkles,
+  ChevronDown,
+  CalendarDays,
+} from "lucide-react";
 
-import { useMemo, useState } from "react";
-import { FileStack, Download, Sparkles, RotateCcw, FileText, ChevronDown } from "lucide-react";
-import { ResumeData, SECTION_LABELS, SectionId, emptyResume, sampleResume } from "@/types/resume";
-import { computeAtsScore } from "@/lib/atsScore";
-import { generateResumeDocx, downloadBlob } from "@/lib/exportDocx";
-import { PersonalInfoForm } from "@/components/form/PersonalInfoForm";
-import { TextAreaField } from "@/components/form/Field";
-import { SectionCard } from "@/components/form/SectionCard";
-import { ExperienceForm } from "@/components/form/ExperienceForm";
-import { EducationForm } from "@/components/form/EducationForm";
-import { ProjectsForm } from "@/components/form/ProjectsForm";
-import { SkillsForm } from "@/components/form/SkillsForm";
-import { ResumePreview, TemplateId } from "@/components/preview/ResumePreview";
-import { ScorePanel } from "@/components/score/ScorePanel";
-
-const TEMPLATES: { id: TemplateId; label: string }[] = [
-  { id: "classic", label: "Klasik" },
-  { id: "modern", label: "Modern" },
-  { id: "compact", label: "Ringkas" },
-];
-
-type MobileTab = "form" | "preview" | "score";
-
-export default function Home() {
-  const [resume, setResume] = useState<ResumeData>(sampleResume);
-  const [template, setTemplate] = useState<TemplateId>("modern");
-  const [jobDescription, setJobDescription] = useState("");
-  const [scanning, setScanning] = useState(false);
-  const [mobileTab, setMobileTab] = useState<MobileTab>("form");
-  const [loadedSample, setLoadedSample] = useState(true);
-  const [pageCount, setPageCount] = useState(1);
-  const [exportMenuOpen, setExportMenuOpen] = useState(false);
-  const [exportingDocx, setExportingDocx] = useState(false);
-
-  const score = useMemo(() => computeAtsScore(resume, jobDescription), [resume, jobDescription]);
-
-  const moveSection = (index: number, dir: -1 | 1) => {
-    const order = [...resume.sectionOrder];
-    const target = index + dir;
-    if (target < 0 || target >= order.length) return;
-    [order[index], order[target]] = [order[target], order[index]];
-    setResume({ ...resume, sectionOrder: order });
-  };
-
-  const runScan = () => {
-    setScanning(true);
-    window.setTimeout(() => setScanning(false), 1400);
-  };
-
-  const handleExportDocx = async () => {
-    setExportingDocx(true);
-    setExportMenuOpen(false);
-    try {
-      const blob = await generateResumeDocx(resume);
-      const name = (resume.personal.fullName || "cv").trim().replace(/\s+/g, "-").toLowerCase();
-      downloadBlob(blob, `${name}.docx`);
-    } finally {
-      setExportingDocx(false);
-    }
-  };
-
-  const toggleSample = () => {
-    if (loadedSample) {
-      setResume(emptyResume);
-      setLoadedSample(false);
-    } else {
-      setResume(sampleResume);
-      setLoadedSample(true);
-    }
-  };
-
-  const sectionFormFor = (id: SectionId) => {
-    switch (id) {
-      case "summary":
-        return (
-          <TextAreaField
-            label="Ringkasan Profil"
-            value={resume.summary}
-            onChange={(v) => setResume({ ...resume, summary: v })}
-            placeholder="Ringkas pengalaman dan kekuatanmu dalam 2-3 kalimat..."
-            rows={4}
-          />
-        );
-      case "experience":
-        return (
-          <ExperienceForm
-            value={resume.experience}
-            onChange={(v) => setResume({ ...resume, experience: v })}
-          />
-        );
-      case "education":
-        return (
-          <EducationForm value={resume.education} onChange={(v) => setResume({ ...resume, education: v })} />
-        );
-      case "projects":
-        return <ProjectsForm value={resume.projects} onChange={(v) => setResume({ ...resume, projects: v })} />;
-      case "skills":
-        return <SkillsForm value={resume.skills} onChange={(v) => setResume({ ...resume, skills: v })} />;
-    }
-  };
-
+export default function Landing() {
   return (
-    <div className="min-h-screen">
-      <header className="no-print sticky top-0 z-20 border-b border-navy-100 bg-parchment/90 backdrop-blur">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 py-3.5">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-navy-600 text-paper">
-              <FileStack size={16} />
-            </div>
-            <div>
-              <p className="font-display text-[17px] font-semibold leading-none text-ink">MyResume</p>
-              <p className="mt-0.5 text-[10px] leading-none text-ink/45">Penyusun CV siap-ATS</p>
-            </div>
-          </div>
+    <div className="min-h-screen overflow-hidden bg-[#f7f7f4] text-[#202321]">
+      <header className="relative z-20 mx-auto flex max-w-[1240px] items-center justify-between px-6 py-7 sm:px-8">
+        <Link href="/" className="flex items-center gap-3" aria-label="MyResume — beranda">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1e4938] text-[#d5f36c]">
+            <FileStack size={19} />
+          </span>
+          <span className="font-display text-[21px] font-bold tracking-[-0.03em]">myresume</span>
+        </Link>
 
-          <div className="hidden items-center gap-2.5 md:flex">
-            <div className="flex items-center gap-1 rounded-full border border-navy-100 bg-white/70 p-1">
-              {TEMPLATES.map((t) => (
-                <button
-                  key={t.id}
-                  onClick={() => setTemplate(t.id)}
-                  className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
-                    template === t.id ? "bg-navy-600 text-paper" : "text-ink/60 hover:text-ink"
-                  }`}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
-            <span
-              className={`whitespace-nowrap rounded-full px-2.5 py-1 font-mono text-[10px] ${
-                pageCount > 1 ? "bg-stamp-50 text-stamp" : "bg-sage-50 text-sage"
-              }`}
-            >
-              {pageCount} hal.
-            </span>
-          </div>
+        <nav className="hidden items-center gap-9 text-[14px] font-medium text-[#656b65] md:flex">
+          <a href="#produk" className="transition-colors hover:text-[#1e4938]">
+            Produk
+          </a>
+          <a href="#fitur" className="transition-colors hover:text-[#1e4938]">
+            Fitur
+          </a>
+        </nav>
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={toggleSample}
-              className="hidden items-center gap-1.5 rounded-md border border-navy-100 px-3 py-2 text-xs font-medium text-ink/60 hover:border-navy-400 hover:text-navy sm:flex"
-              title="Reset / muat contoh"
-            >
-              <RotateCcw size={13} />
-              {loadedSample ? "Kosongkan" : "Muat Contoh"}
-            </button>
-            <button
-              onClick={runScan}
-              className="hidden items-center gap-1.5 rounded-md border border-navy-100 px-3 py-2 text-xs font-medium text-ink/60 hover:border-navy-400 hover:text-navy sm:flex"
-            >
-              <Sparkles size={13} />
-              Pindai
-            </button>
-            <div className="relative">
-              <div className="flex overflow-hidden rounded-md shadow-sm">
-                <button
-                  onClick={() => window.print()}
-                  className="flex items-center gap-1.5 bg-stamp px-3.5 py-2 text-xs font-semibold text-paper transition hover:bg-stamp/90"
-                >
-                  <Download size={13} />
-                  Unduh PDF
-                </button>
-                <button
-                  onClick={() => setExportMenuOpen((o) => !o)}
-                  aria-label="Pilihan format unduhan lain"
-                  className="flex items-center border-l border-stamp/30 bg-stamp px-2 py-2 text-paper transition hover:bg-stamp/90"
-                >
-                  <ChevronDown size={13} />
-                </button>
-              </div>
-              {exportMenuOpen && (
-                <>
-                <button
-                  aria-label="Tutup menu unduh"
-                  onClick={() => setExportMenuOpen(false)}
-                  className="fixed inset-0 z-20 cursor-default"
-                />
-                <div className="absolute right-0 top-full z-30 mt-1.5 w-48 overflow-hidden rounded-md border border-navy-100 bg-white shadow-page">
-                  <button
-                    onClick={() => {
-                      window.print();
-                      setExportMenuOpen(false);
-                    }}
-                    className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-xs font-medium text-ink hover:bg-navy-50"
-                  >
-                    <Download size={13} className="text-ink/50" />
-                    Unduh sebagai PDF
-                  </button>
-                  <button
-                    onClick={handleExportDocx}
-                    disabled={exportingDocx}
-                    className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-xs font-medium text-ink hover:bg-navy-50 disabled:opacity-50"
-                  >
-                    <FileText size={13} className="text-ink/50" />
-                    {exportingDocx ? "Membuat file..." : "Unduh sebagai Word (.docx)"}
-                  </button>
-                </div>
-                </>
-              )}
-            </div>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1 overflow-x-auto border-t border-navy-100 px-3 py-1.5 md:hidden">
-          {(["form", "preview", "score"] as MobileTab[]).map((t) => (
-            <button
-              key={t}
-              onClick={() => setMobileTab(t)}
-              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium ${
-                mobileTab === t ? "bg-navy-600 text-paper" : "text-ink/55"
-              }`}
-            >
-              {t === "form" ? "Isi Data" : t === "preview" ? "Pratinjau" : "Skor ATS"}
-            </button>
-          ))}
+        <div className="flex items-center gap-4 sm:gap-5">
+          <span className="hidden text-[13px] font-medium text-[#7c827b] sm:block">
+            Gratis, tanpa akun
+          </span>
+          <Link
+            href="/build"
+            className="inline-flex min-h-11 items-center rounded-full bg-[#1e4938] px-5 text-[14px] font-bold text-white shadow-[0_5px_14px_rgba(30,73,56,.16)] transition-transform hover:-translate-y-0.5"
+          >
+            Mulai susun CV <ArrowUpRight size={16} className="ml-2" />
+          </Link>
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1400px] px-5 py-6">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[380px_1fr_360px]">
-          {/* FORM COLUMN */}
-          <div className={`no-print space-y-3 ${mobileTab === "form" ? "block" : "hidden"} lg:block`}>
-            <PersonalInfoForm
-              value={resume.personal}
-              onChange={(v) => setResume({ ...resume, personal: v })}
-            />
-            {resume.sectionOrder.map((id, i) => (
-              <SectionCard
-                key={id}
-                index={i + 1}
-                title={SECTION_LABELS[id]}
-                onMoveUp={() => moveSection(i, -1)}
-                onMoveDown={() => moveSection(i, 1)}
-                canMoveUp={i > 0}
-                canMoveDown={i < resume.sectionOrder.length - 1}
-                defaultOpen={i < 2}
+      <main className="relative">
+        <section className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-14 px-6 pb-20 pt-16 sm:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16 lg:pt-20">
+          <div className="relative z-10">
+            <h1 className="max-w-[560px] font-display text-[52px] font-bold leading-[.98] tracking-[-.03em] text-[#1e4938] sm:text-[62px]">
+              CV yang matang.
+              <br />
+              <span className="text-[#7a9c2e]">Lolos di mesin ATS.</span>
+            </h1>
+            <p className="mt-7 max-w-[460px] text-[18px] leading-8 text-[#626a62]">
+              MyResume kasih kamu satu tempat buat nyusun, mengecek skor kelolosan, dan mengunduh CV —
+              tanpa perlu nebak-nebak format mana yang aman diparsing sistem ATS.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <Link
+                href="/build"
+                className="inline-flex min-h-14 items-center rounded-full bg-[#1e4938] px-7 text-[15px] font-bold text-white transition-all hover:bg-[#2d604a] hover:shadow-lg"
               >
-                {sectionFormFor(id)}
-              </SectionCard>
-            ))}
+                Mulai susun CV gratis <ArrowRight size={18} className="ml-3" />
+              </Link>
+              <a
+                href="#fitur"
+                className="inline-flex min-h-14 items-center rounded-full border border-[#ccd1c8] px-6 text-[15px] font-bold text-[#1e4938] transition-colors hover:border-[#1e4938]"
+              >
+                <PlayCircle size={19} className="mr-2" /> Lihat cara kerjanya
+              </a>
+            </div>
+            <div className="mt-10 flex items-center gap-3 text-[13px] text-[#7c827b]">
+              <span className="flex -space-x-2">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#f7f7f4] bg-[#e1b28d] text-[10px] font-bold">
+                  NP
+                </span>
+                <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#f7f7f4] bg-[#bac7d6] text-[10px] font-bold">
+                  RS
+                </span>
+                <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#f7f7f4] bg-[#d6c48b] text-[10px] font-bold">
+                  AF
+                </span>
+              </span>
+              <span>Dipakai pencari kerja dari berbagai latar belakang</span>
+            </div>
           </div>
 
-          {/* PREVIEW COLUMN */}
-          <div className={`${mobileTab === "preview" ? "block" : "hidden"} lg:block`}>
-            <div className="no-print mb-3 flex items-center justify-between md:hidden">
-              <div className="flex items-center gap-1 rounded-full border border-navy-100 bg-white/70 p-1">
-                {TEMPLATES.map((t) => (
-                  <button
-                    key={t.id}
-                    onClick={() => setTemplate(t.id)}
-                    className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
-                      template === t.id ? "bg-navy-600 text-paper" : "text-ink/60"
-                    }`}
-                  >
-                    {t.label}
+          <div id="produk" className="relative min-h-[440px] lg:mt-3">
+            <div className="grid-paper absolute -right-10 -top-14 h-[460px] w-[620px] rounded-[48px] opacity-70" />
+            <div className="relative z-10 mx-auto max-w-[620px] rotate-[1deg] rounded-[22px] border border-[#dfe2da] bg-white p-3 shadow-[0_25px_70px_rgba(43,66,53,.14)]">
+              <div className="rounded-[14px] border border-[#edf0eb] bg-[#fafbf9] p-5">
+                <div className="flex items-center justify-between border-b border-[#e8ebe6] pb-5">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#e3f0bb] text-[#34533f]">
+                      <FileStack size={16} />
+                    </span>
+                    <div>
+                      <p className="text-[13px] font-bold">Ringkasan CV</p>
+                      <p className="text-[11px] text-[#929990]">Naya Pramesti · Product Analyst</p>
+                    </div>
+                  </div>
+                  <button className="flex h-9 items-center gap-2 rounded-lg border border-[#e0e5dd] bg-white px-3 text-[11px] font-bold">
+                    <CalendarDays size={13} /> Template: Modern <ChevronDown size={13} />
                   </button>
-                ))}
+                </div>
+
+                <div className="grid grid-cols-3 gap-3 py-5">
+                  <div className="rounded-xl bg-[#f1f6e5] p-4">
+                    <p className="text-[11px] text-[#657263]">Skor ATS</p>
+                    <p className="mt-2 text-[27px] font-bold text-[#1e4938]">92</p>
+                    <p className="mt-1 text-[10px] font-bold text-[#799b35]">Siap dikirim</p>
+                  </div>
+                  <div className="rounded-xl bg-[#f5f5f1] p-4">
+                    <p className="text-[11px] text-[#657263]">Kata kunci cocok</p>
+                    <p className="mt-2 text-[27px] font-bold text-[#1e4938]">14/18</p>
+                    <p className="mt-1 text-[10px] font-bold text-[#799b35]">dari deskripsi lowongan</p>
+                  </div>
+                  <div className="rounded-xl bg-[#f5f5f1] p-4">
+                    <p className="text-[11px] text-[#657263]">Estimasi panjang</p>
+                    <p className="mt-2 text-[27px] font-bold text-[#1e4938]">1 hal.</p>
+                    <p className="mt-1 text-[10px] font-bold text-[#799b35]">pas satu halaman</p>
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-[#e7ebe4] bg-white p-4">
+                  <div className="mb-4 flex items-center justify-between">
+                    <p className="text-[13px] font-bold">Lembar pemeriksaan</p>
+                    <span className="text-[11px] font-bold text-[#68853c]">5 dari 6 lolos</span>
+                  </div>
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3">
+                      <span className="h-2 w-2 rounded-full bg-[#b7d54d]" />
+                      <span className="w-36 text-[11px] font-bold">Info kontak lengkap</span>
+                      <div className="h-2 flex-1 rounded-full bg-[#edf0e9]">
+                        <div className="h-2 w-full rounded-full bg-[#93b549]" />
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="h-2 w-2 rounded-full bg-[#93b549]" />
+                      <span className="w-36 text-[11px] font-bold">Pencapaian terukur</span>
+                      <div className="h-2 flex-1 rounded-full bg-[#edf0e9]">
+                        <div className="h-2 w-[80%] rounded-full bg-[#93b549]" />
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="h-2 w-2 rounded-full bg-[#d5a34c]" />
+                      <span className="w-36 text-[11px] font-bold">Kata kunci lowongan</span>
+                      <div className="h-2 flex-1 rounded-full bg-[#edf0e9]">
+                        <div className="h-2 w-[65%] rounded-full bg-[#d5a34c]" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-            <div className="lg:sticky lg:top-20">
-              <ResumePreview
-                resume={resume}
-                template={template}
-                scanning={scanning}
-                onPageCountChange={setPageCount}
-              />
-              <p className="no-print mt-3 text-center text-[11px] text-ink/40">
-                Klik &ldquo;Unduh PDF&rdquo; lalu pilih &ldquo;Simpan sebagai PDF&rdquo; di dialog cetak — teks tetap
-                bisa dibaca mesin ATS.
-              </p>
+
+            <div className="absolute -bottom-4 -left-2 z-20 flex items-center gap-3 rounded-2xl border border-[#e1e5dd] bg-white px-4 py-3 shadow-[0_12px_30px_rgba(43,66,53,.12)]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e2f1b9] text-[#557132]">
+                <Check size={16} />
+              </span>
+              <div>
+                <p className="text-[12px] font-bold">CV siap diunduh</p>
+                <p className="text-[10px] text-[#8b918a]">Format PDF &amp; Word · aman ATS</p>
+              </div>
             </div>
           </div>
+        </section>
 
-          {/* SCORE COLUMN */}
-          <div className={`no-print ${mobileTab === "score" ? "block" : "hidden"} lg:block`}>
-            <ScorePanel result={score} jobDescription={jobDescription} onJobDescriptionChange={setJobDescription} />
+        <section id="fitur" className="border-t border-[#e4e6df] bg-[#eef1e9] px-6 py-9 sm:px-8">
+          <div className="mx-auto flex max-w-[1240px] flex-col justify-between gap-6 md:flex-row md:items-center">
+            <p className="text-[13px] font-bold uppercase tracking-[.16em] text-[#748074]">
+              Semua yang kamu butuhkan buat CV yang lolos ATS
+            </p>
+            <div className="flex flex-wrap gap-8 text-[13px] font-bold text-[#425c4b]">
+              <span>
+                <Zap size={15} className="mr-2 inline text-[#8baa36]" />
+                Live preview, langsung terlihat
+              </span>
+              <span>
+                <ShieldCheck size={15} className="mr-2 inline text-[#8baa36]" />
+                Tanpa server — semua diproses di browser kamu
+              </span>
+              <span>
+                <Sparkles size={15} className="mr-2 inline text-[#8baa36]" />
+                Dibuat untuk manusia & mesin
+              </span>
+            </div>
           </div>
-        </div>
+        </section>
       </main>
     </div>
   );

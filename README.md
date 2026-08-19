@@ -66,7 +66,10 @@ npm run start
 
 ```
 src/
-├─ app/                    # halaman utama (App Router) & layout
+├─ app/
+│  ├─ page.tsx             # landing page (/)
+│  └─ build/
+│     └─ page.tsx          # aplikasi builder CV (/build)
 ├─ components/
 │  ├─ form/                # input form per bagian CV
 │  ├─ preview/templates/   # 3 varian template resume

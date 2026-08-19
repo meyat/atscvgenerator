@@ -7,6 +7,13 @@
   color: #FAFAF7;
 }
 
+.grid-paper {
+  background-image:
+    linear-gradient(#e8e7e2 1px, transparent 1px),
+    linear-gradient(90deg, #e8e7e2 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
 @page {
   size: A4;
   margin: 0;
