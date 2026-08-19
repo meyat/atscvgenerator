@@ -14,7 +14,7 @@ import "@fontsource/jetbrains-mono/600.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Berkas — ATS Resume Builder",
+  title: "MyResume — ATS Resume Builder",
   description: "Susun CV yang lolos parsing ATS, dengan skor kecocokan real-time.",
 };
 

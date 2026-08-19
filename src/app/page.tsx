@@ -110,7 +110,7 @@ export default function Home() {
               <FileStack size={16} />
             </div>
             <div>
-              <p className="font-display text-[17px] font-semibold leading-none text-ink">Berkas</p>
+              <p className="font-display text-[17px] font-semibold leading-none text-ink">MyResume</p>
               <p className="mt-0.5 text-[10px] leading-none text-ink/45">Penyusun CV siap-ATS</p>
             </div>
           </div>
