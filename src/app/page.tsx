@@ -64,12 +64,12 @@ export default function Landing() {
               >
                 Mulai susun CV gratis <ArrowRight size={18} className="ml-3" />
               </Link>
-              <a
-                href="#fitur"
+              <Link
+                href="/build"
                 className="inline-flex min-h-14 items-center rounded-full border border-[#ccd1c8] px-6 text-[15px] font-bold text-[#1e4938] transition-colors hover:border-[#1e4938]"
               >
                 <PlayCircle size={19} className="mr-2" /> Lihat cara kerjanya
-              </a>
+              </Link>
             </div>
             <div className="mt-10 flex items-center gap-3 text-[13px] text-[#7c827b]">
               <span className="flex -space-x-2">

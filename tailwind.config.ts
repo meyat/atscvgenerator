@@ -10,16 +10,26 @@ const config: Config = {
     extend: {
       colors: {
         paper: "#FAFAF7",
-        ink: "#1C2321",
+        ink: "#202321",
+        canvas: "#f7f7f4",
+        // brand green — matches the landing page's forest/lime identity
         navy: {
-          DEFAULT: "#1F3A5F",
-          50: "#EEF2F6",
-          100: "#D7E0E9",
-          400: "#3D6289",
-          600: "#1F3A5F",
-          700: "#162B47",
-          900: "#0D1A2B",
+          DEFAULT: "#1e4938",
+          50: "#eef2ee",
+          100: "#d9e0da",
+          400: "#55715f",
+          600: "#1e4938",
+          700: "#163529",
+          900: "#0d1f18",
         },
+        lime: {
+          DEFAULT: "#b7d54d",
+          50: "#f1f6e5",
+          100: "#e3f0bb",
+          600: "#8baa36",
+          700: "#68853c",
+        },
+        // reserved for warnings/fail-states only — not a brand action color
         stamp: {
           DEFAULT: "#C4423E",
           50: "#FBEBEA",
@@ -31,7 +41,7 @@ const config: Config = {
           100: "#CFDED5",
         },
         mist: "#E8ECEF",
-        parchment: "#F1EFE7",
+        parchment: "#f7f7f4",
       },
       fontFamily: {
         display: ["Fraunces", "Georgia", "serif"],
@@ -39,7 +49,7 @@ const config: Config = {
         mono: ["JetBrains Mono", "ui-monospace", "monospace"],
       },
       boxShadow: {
-        page: "0 1px 2px rgba(28,35,33,0.06), 0 12px 32px -12px rgba(28,35,33,0.18)",
+        page: "0 1px 2px rgba(43,66,53,0.08), 0 12px 32px -12px rgba(43,66,53,0.18)",
         stamp: "0 0 0 3px rgba(196,66,62,0.15)",
       },
       keyframes: {

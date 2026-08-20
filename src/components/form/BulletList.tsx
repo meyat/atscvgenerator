@@ -17,7 +17,7 @@ export function BulletList({ bullets, onChange }: Props) {
 
   return (
     <div className="space-y-2">
-      <span className="mb-1 block text-[11px] font-mono uppercase tracking-wider text-navy-400">
+      <span className="mb-1 block text-[11px] uppercase tracking-wider text-navy-400">
         Poin Pencapaian
       </span>
       {bullets.map((b, i) => (

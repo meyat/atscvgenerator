@@ -71,7 +71,7 @@ export function ResumePreview({ resume, template, scanning, onPageCountChange }:
               style={{ top: `${top}px` }}
             >
               <div className="h-px flex-1 border-t border-dashed border-stamp/40" />
-              <span className="whitespace-nowrap font-mono text-[9px] text-stamp/60">
+              <span className="whitespace-nowrap text-[9px] text-stamp/60">
                 akhir hal. {i + 1}
               </span>
               <div className="h-px flex-1 border-t border-dashed border-stamp/40" />

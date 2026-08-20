@@ -28,7 +28,7 @@ export function SectionCard({
     <div className="rounded-lg border border-navy-100 bg-white/60">
       <div className="flex items-center gap-2 px-3 py-2.5">
         <GripVertical size={14} className="shrink-0 text-ink/25" />
-        <span className="font-mono text-[11px] text-navy-400">
+        <span className="text-[11px] text-navy-400">
           {String(index).padStart(2, "0")}
         </span>
         <button

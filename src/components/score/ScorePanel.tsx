@@ -22,7 +22,7 @@ export function ScorePanel({ result, jobDescription, onJobDescriptionChange }: P
   return (
     <div className="space-y-4">
       <div className="rounded-lg border border-navy-100 bg-white/60 p-3.5">
-        <p className="mb-2 text-[11px] font-mono uppercase tracking-wider text-navy-400">
+        <p className="mb-2 text-[11px] uppercase tracking-wider text-navy-400">
           Deskripsi Lowongan (opsional)
         </p>
         <textarea
@@ -52,7 +52,7 @@ export function ScorePanel({ result, jobDescription, onJobDescriptionChange }: P
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className={`font-mono text-xl font-semibold ${c.text}`}>{total}</span>
+            <span className={`text-xl font-semibold ${c.text}`}>{total}</span>
             <span className="text-[8px] uppercase tracking-wide text-ink/40">skor</span>
           </div>
         </div>
@@ -69,7 +69,7 @@ export function ScorePanel({ result, jobDescription, onJobDescriptionChange }: P
       </div>
 
       <div className="rounded-lg border border-navy-100 bg-white/60 p-3.5">
-        <p className="mb-2.5 text-[11px] font-mono uppercase tracking-wider text-navy-400">
+        <p className="mb-2.5 text-[11px] uppercase tracking-wider text-navy-400">
           Lembar Pemeriksaan
         </p>
         <ul className="space-y-2.5">
@@ -95,7 +95,7 @@ export function ScorePanel({ result, jobDescription, onJobDescriptionChange }: P
 
       {(matchedKeywords.length > 0 || missingKeywords.length > 0) && (
         <div className="rounded-lg border border-navy-100 bg-white/60 p-3.5">
-          <p className="mb-2.5 text-[11px] font-mono uppercase tracking-wider text-navy-400">
+          <p className="mb-2.5 text-[11px] uppercase tracking-wider text-navy-400">
             Kata Kunci Lowongan
           </p>
           {matchedKeywords.length > 0 && (
@@ -103,7 +103,7 @@ export function ScorePanel({ result, jobDescription, onJobDescriptionChange }: P
               {matchedKeywords.map((k) => (
                 <span
                   key={k}
-                  className="rounded-full bg-sage-50 px-2 py-0.5 font-mono text-[10px] text-sage"
+                  className="rounded-full bg-sage-50 px-2 py-0.5 text-[10px] text-sage"
                 >
                   {k}
                 </span>
@@ -115,7 +115,7 @@ export function ScorePanel({ result, jobDescription, onJobDescriptionChange }: P
               {missingKeywords.map((k) => (
                 <span
                   key={k}
-                  className="rounded-full bg-stamp-50 px-2 py-0.5 font-mono text-[10px] text-stamp/80 line-through decoration-stamp/40"
+                  className="rounded-full bg-stamp-50 px-2 py-0.5 text-[10px] text-stamp/80 line-through decoration-stamp/40"
                 >
                   {k}
                 </span>

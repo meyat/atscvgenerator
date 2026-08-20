@@ -26,7 +26,7 @@ export function ProjectsForm({ value, onChange }: Props) {
       {value.map((proj, i) => (
         <div key={proj.id} className="rounded-md border border-navy-100 bg-paper p-3">
           <div className="mb-2 flex items-center justify-between">
-            <span className="font-mono text-[11px] text-navy-400">Proyek {i + 1}</span>
+            <span className="text-[11px] text-navy-400">Proyek {i + 1}</span>
             <button
               onClick={() => remove(i)}
               className="rounded p-1 text-ink/30 hover:bg-stamp-50 hover:text-stamp"

@@ -11,7 +11,7 @@ interface FieldProps {
 export function Field({ label, value, onChange, placeholder, type = "text" }: FieldProps) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-[11px] font-mono uppercase tracking-wider text-navy-400">
+      <span className="mb-1.5 block text-[11px] uppercase tracking-wider text-navy-400">
         {label}
       </span>
       <input
@@ -45,7 +45,7 @@ export function TextAreaField({
   return (
     <label className="block">
       <div className="mb-1.5 flex items-baseline justify-between">
-        <span className="text-[11px] font-mono uppercase tracking-wider text-navy-400">
+        <span className="text-[11px] uppercase tracking-wider text-navy-400">
           {label}
         </span>
         {hint && <span className="text-[11px] text-ink/40">{hint}</span>}

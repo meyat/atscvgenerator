@@ -106,13 +106,10 @@ export default function Home() {
       <header className="no-print sticky top-0 z-20 border-b border-navy-100 bg-parchment/90 backdrop-blur">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 py-3.5">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-navy-600 text-paper">
+            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-navy-600 text-[#d5f36c]">
               <FileStack size={16} />
             </div>
-            <div>
-              <p className="font-display text-[17px] font-semibold leading-none text-ink">MyResume</p>
-              <p className="mt-0.5 text-[10px] leading-none text-ink/45">Penyusun CV siap-ATS</p>
-            </div>
+            <p className="font-display text-[17px] font-bold tracking-[-0.02em] text-ink">myresume</p>
           </div>
 
           <div className="hidden items-center gap-2.5 md:flex">
@@ -130,7 +127,7 @@ export default function Home() {
               ))}
             </div>
             <span
-              className={`whitespace-nowrap rounded-full px-2.5 py-1 font-mono text-[10px] ${
+              className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] ${
                 pageCount > 1 ? "bg-stamp-50 text-stamp" : "bg-sage-50 text-sage"
               }`}
             >
@@ -141,7 +138,7 @@ export default function Home() {
           <div className="flex items-center gap-2">
             <button
               onClick={toggleSample}
-              className="hidden items-center gap-1.5 rounded-md border border-navy-100 px-3 py-2 text-xs font-medium text-ink/60 hover:border-navy-400 hover:text-navy sm:flex"
+              className="hidden items-center gap-1.5 rounded-full border border-navy-100 px-3.5 py-2 text-xs font-medium text-ink/60 transition-colors hover:border-navy-400 hover:text-navy sm:flex"
               title="Reset / muat contoh"
             >
               <RotateCcw size={13} />
@@ -149,16 +146,16 @@ export default function Home() {
             </button>
             <button
               onClick={runScan}
-              className="hidden items-center gap-1.5 rounded-md border border-navy-100 px-3 py-2 text-xs font-medium text-ink/60 hover:border-navy-400 hover:text-navy sm:flex"
+              className="hidden items-center gap-1.5 rounded-full border border-navy-100 px-3.5 py-2 text-xs font-medium text-ink/60 transition-colors hover:border-navy-400 hover:text-navy sm:flex"
             >
               <Sparkles size={13} />
               Pindai
             </button>
             <div className="relative">
-              <div className="flex overflow-hidden rounded-md shadow-sm">
+              <div className="flex overflow-hidden rounded-full shadow-sm">
                 <button
                   onClick={() => window.print()}
-                  className="flex items-center gap-1.5 bg-stamp px-3.5 py-2 text-xs font-semibold text-paper transition hover:bg-stamp/90"
+                  className="flex items-center gap-1.5 bg-navy-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#2d604a]"
                 >
                   <Download size={13} />
                   Unduh PDF
@@ -166,7 +163,7 @@ export default function Home() {
                 <button
                   onClick={() => setExportMenuOpen((o) => !o)}
                   aria-label="Pilihan format unduhan lain"
-                  className="flex items-center border-l border-stamp/30 bg-stamp px-2 py-2 text-paper transition hover:bg-stamp/90"
+                  className="flex items-center border-l border-white/15 bg-navy-600 px-2.5 py-2 text-white transition hover:bg-[#2d604a]"
                 >
                   <ChevronDown size={13} />
                 </button>
